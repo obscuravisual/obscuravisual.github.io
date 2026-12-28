@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obscura Visual — Portofolio Fotografi</title>
+<meta name="description" content="Portofolio fotografi Obscura Visual: wedding, sport, event, dan behind the scene.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0c;--fg:#ece8e1;--mut:#8f8a81;--line:#2a2825;--acc:#d9a441}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.6 Inter,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+h1,h2{font-family:Fraunces,serif;font-weight:300}
+header{padding:96px 0 56px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(3rem,11vw,8rem);line-height:.95;letter-spacing:-.02em}
+h1 i{color:var(--acc)}
+#brand img{display:block;max-width:min(360px,100%);max-height:200px}
+header p{color:var(--mut);margin-top:20px;max-width:34em}
+nav{display:flex;gap:8px;overflow-x:auto;padding:20px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+button{font:inherit;cursor:pointer;background:none;color:var(--fg);border:1px solid var(--line);padding:7px 16px;border-radius:99px;white-space:nowrap}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#grid{columns:3 280px;column-gap:12px;min-height:40vh}
+#grid button{display:block;width:100%;padding:0;border:0;border-radius:2px;margin-bottom:12px;break-inside:avoid;overflow:hidden}
+#grid img{display:block;width:100%;transition:transform .4s}
+#grid button:hover img{transform:scale(1.03)}
+.empty{color:var(--mut);padding:64px 0}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:56px 0}
+footer h2{font-size:2rem;margin-bottom:12px}
+footer p{color:var(--mut);max-width:40em}
+footer a{display:inline-block;color:var(--fg);margin:24px 24px 0 0;border-bottom:1px solid var(--acc);text-decoration:none}
+dialog{border:0;background:#000;color:var(--fg);width:100%;height:100%;max-width:100%;max-height:100%;padding:16px}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+dialog img{max-width:100%;max-height:80vh;min-height:0}
+.ctl{display:flex;gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1 id="brand">Obscura <i>Visual</i></h1><p id="tagline"></p></header>
+<nav id="nav" aria-label="Kategori"></nav>
+<main id="grid"></main>
+<footer><h2>Mari bekerja sama</h2><p id="about"></p><div id="contact"></div></footer>
+</div>
+<dialog id="box" aria-label="Foto"><img id="big" alt=""><p id="cap"></p>
+<div class="ctl"><button id="prev">← Sebelumnya</button><button id="close">Tutup</button><button id="next">Berikutnya →</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const CATS=['Semua','Wedding','Sport','Event','Konser','Behind The Scene','Lainnya'];
+let photos=[],shown=[],cat='Semua',at=0;
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+function render(){
+  $('nav').replaceChildren(...CATS.map(c=>{const b=el('button',{textContent:c,onclick:()=>{cat=c;render()}});b.setAttribute('aria-pressed',c===cat);return b}));
+  shown=photos.filter(p=>cat==='Semua'||p.category===cat);
+  $('grid').replaceChildren(...shown.map((p,i)=>{const b=el('button',{onclick:()=>{show(i);$('box').showModal()}});b.append(el('img',{src:encodeURI(p.image),alt:p.title||p.category||'Foto',loading:'lazy'}));return b}));
+  if(!shown.length)$('grid').append(el('p',{className:'empty',textContent:'Foto segera hadir.'}));
+}
+function show(i){at=(i+shown.length)%shown.length;const p=shown[at];$('big').src=encodeURI(p.image);$('big').alt=p.title||'';$('cap').textContent=[p.title,p.category].filter(Boolean).join(' · ')}
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('close').onclick=()=>$('box').close();
+addEventListener('keydown',e=>{if(!$('box').open)return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+function apply(d){
+  if(d.logo)$('brand').replaceChildren(el('img',{src:encodeURI(d.logo),alt:'Obscura Visual'}));
+  $('tagline').textContent=d.tagline||'';$('about').textContent=d.about||'';
+  photos=(d.photos||[]).slice().reverse().flatMap(p=>[].concat(p.image||[]).map(image=>({...p,image})));
+  const links=[];
+  if(d.whatsapp)links.push(['WhatsApp','https://wa.me/'+d.whatsapp.replace(/\D/g,'').replace(/^0/,'62')]);
+  if(d.instagram)links.push(['Instagram','https://instagram.com/'+encodeURIComponent(d.instagram.replace('@',''))]);
+  if(d.email)links.push(['Email','mailto:'+d.email]);
+  $('contact').replaceChildren(...links.map(([t,h])=>el('a',{textContent:t,href:h})));
+  render();
+}
+render();
+fetch('data/site.json',{cache:'no-store'}).then(r=>r.json()).then(apply).catch(()=>{});
+</script>
+</body>
+</html>

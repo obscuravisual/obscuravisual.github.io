@@ -1,0 +1,56 @@
+{
+  "photos": [
+    {
+      "image": [
+        "images/DSC08173.jpg",
+        "images/DSC08027.jpg",
+        "images/DSC08029.jpg",
+        "images/DSC08169.jpg",
+        "images/DSC08174.jpg",
+        "images/DSC08186.jpg",
+        "images/DSC08189.jpg",
+        "images/DSC08190.jpg",
+        "images/DSC08230.jpg",
+        "images/DSC08260.jpg",
+        "images/DSC08349.jpg",
+        "images/DSC08350.jpg"
+      ],
+      "category": "Wedding"
+    },
+    {
+      "image": [
+        "images/DSC_0001.jpg",
+        "images/DSC_0003.jpg",
+        "images/DSC_0006.jpg",
+        "images/DSC_0007.jpg"
+      ],
+      "category": "Sport"
+    },
+    {
+      "image": [
+        "images/WhatsApp Image 2026-12-26 at 19.59.52.jpeg",
+        "images/WhatsApp Image 2026-12-26 at 19.59.53.jpeg",
+        "images/WhatsApp Image 2026-12-26 at 19.59.54..jpeg",
+        "images/WhatsApp Image 2026-12-26 at 19.59.54.jpeg",
+        "images/WhatsApp Image 2026-12-26 at 19.59.55.jpeg",
+        "images/WhatsApp Image 2026-12-26 at 19.59.56.jpeg",
+        "images/WhatsApp Image 2026-12-26 at 19.59.57.jpeg"
+      ],
+      "category": "Event"
+    },
+    {
+      "image": [
+        "images/DSC00001.jpg",
+        "images/DSC00002.jpg",
+        "images/DSC00011.jpg",
+        "images/DSC00012.jpg",
+        "images/DSC00013.jpg",
+        "images/DSC00016.jpg",
+        "images/DSC00017.jpg"
+      ],
+      "category": "Konser"
+    }
+  ],
+  "tagline": "Wedding, sport, event, dan cerita di balik layar.",
+  "about": "Obscura Visual adalah jasa fotografi lepas. Setiap proyek dikerjakan untuk menangkap momen apa adanya."
+}
