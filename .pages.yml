@@ -1,0 +1,46 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: Portofolio
+    type: file
+    path: data/site.json
+    fields:
+      - name: photos
+        label: Foto
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: File foto
+            type: image
+            options:
+              multiple: true
+          - name: category
+            label: Kategori
+            type: select
+            options:
+              values: [Wedding, Sport, Event, Konser, Behind The Scene, Lainnya]
+          - name: title
+            label: Judul (boleh kosong)
+            type: string
+      - name: logo
+        label: Logo (PNG transparan, warna terang)
+        type: image
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: about
+        label: Tentang
+        type: text
+      - name: whatsapp
+        label: Nomor WhatsApp (contoh 628123456789)
+        type: string
+      - name: instagram
+        label: Username Instagram (tanpa @)
+        type: string
+      - name: email
+        label: Email
+        type: string
